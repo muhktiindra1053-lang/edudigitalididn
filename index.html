@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMS TNI AL — Komando Armada II | Jalesveva Jayamahe</title>
+
+  <!--
+    Thumbnail tersembunyi untuk kebutuhan pratinjau/indeks postingan Blogger:
+    https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80
+  -->
+  <meta property="og:title" content="LMS TNI Angkatan Laut — Komando Armada I" />
+  <meta property="og:description" content="Platform pembelajaran digital terpadu bagi prajurit KRI dan pangkalan di jajaran Koarmada I." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80" />
+
+  <!-- Tipografi Modern & Tegas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Chakra Petch', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            naval: {
+              950: '#030b17',
+              900: '#061326',
+              800: '#0b1f3a',
+              700: '#102d52',
+              600: '#163e6e',
+            },
+            electric: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+            cyanpulse: '#22d3ee',
+            goldcrest: '#f59e0b',
+            emeraldops: '#10b981',
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 25px rgba(34, 211, 238, 0.35), 0 0 50px rgba(14, 165, 233, 0.2)',
+            'glow-gold': '0 0 20px rgba(245, 158, 11, 0.28)',
+            'glow-emerald': '0 0 20px rgba(16, 185, 129, 0.28)',
+            'panel': '0 24px 60px -12px rgba(2, 8, 20, 0.85)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       KONFIGURASI FULL-PAGE UNTUK BLOGGER & TEMA MILITER MARITIM
+       ========================================================================= */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #030b17;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Menyembunyikan elemen bawaan template Blogger agar aplikasi tampil penuh */
+    #navbar-iframe,
+    .blogger-click,
+    .post-feeds,
+    #blog-pager,
+    .header-widget,
+    .sidebar-container,
+    .footer-container {
+      display: none !important;
+    }
+
+    /* Background Kapal Perang & Efek Gelap Navy Blue */
+    .naval-hero-bg {
+      background-image:
+        linear-gradient(115deg, rgba(3, 11, 23, 0.92) 0%, rgba(6, 22, 46, 0.82) 52%, rgba(3, 11, 23, 0.95) 100%),
+        url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Grid Peta Navigasi / Koordinat Taktis Halus */
+    .tactical-grid {
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Efek Glassmorphism */
+    .glass-panel {
+      background: linear-gradient(160deg, rgba(11, 31, 58, 0.78) 0%, rgba(5, 16, 34, 0.9) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .glass-card {
+      background: linear-gradient(155deg, rgba(11, 31, 58, 0.65) 0%, rgba(4, 13, 27, 0.85) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 14px 32px -8px rgba(14, 165, 233, 0.24);
+    }
+
+    /* Animasi Radar Maritim */
+    @keyframes radarSweep {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .radar-sweep {
+      animation: radarSweep 6s linear infinite;
+      transform-origin: center center;
+    }
+
+    /* Animasi Gelombang Laut Halus */
+    @keyframes waveShift {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      50% {
+        transform: translateX(-24px) translateY(3px);
+      }
+    }
+
+    .wave-anim-slow {
+      animation: waveShift 9s ease-in-out infinite;
+    }
+
+    .wave-anim-fast {
+      animation: waveShift 6s ease-in-out infinite reverse;
+    }
+
+    /* Animasi Masuk Halaman */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-enter {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-enter-delay-1 {
+      opacity: 0;
+      animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+    }
+
+    .animate-enter-delay-2 {
+      opacity: 0;
+      animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+    }
+
+    /* Tombol Utama Gradasi Cyan ke Royal Blue */
+    .btn-naval-primary {
+      background: linear-gradient(135deg, #06b6d4 0%, #0284c7 48%, #1d4ed8 100%);
+      box-shadow: 0 8px 24px -4px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .btn-naval-primary:hover {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -4px rgba(34, 211, 238, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-naval-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Scrollbar Halus */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040d1b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #143660;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0284c7;
+    }
+  </style>
+</head>
+<body class="selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Thumbnail Postingan Blogger Tersembunyi (Referensi Aset Visual) -->
+  <div id="blogger-hidden-thumbnail" class="hidden" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80" alt="Thumbnail Kapal Perang TNI AL Koarmada I" />
+  </div>
+
+  <!-- Notifikasi Toast Non-Blocking (Pengganti alert/confirm) -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =========================================================================
+       HALAMAN 1: PORTAL LOGIN LMS TNI ANGKATAN LAUT (2 KOLOM UTAMA)
+       ========================================================================= -->
+  <section id="login-view" class="relative min-h-screen w-full naval-hero-bg tactical-grid flex flex-col justify-between overflow-hidden">
+
+    <!-- Canvas Partikel Digital & Siluet Kapal Perang Maritim -->
+    <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Dekorasi Radar Navigasi & Kompas Maritim di Sudut Latar -->
+    <div class="hidden xl:flex items-center justify-center absolute top-8 left-[46%] -translate-x-1/2 z-10 pointer-events-none select-none opacity-80">
+      <div class="relative w-32 h-32 rounded-full border border-cyan-400/25 bg-naval-950/50 backdrop-blur-sm flex items-center justify-center shadow-glow-cyan">
+        <div class="absolute inset-3 rounded-full border border-cyan-400/15"></div>
+        <div class="absolute inset-7 rounded-full border border-cyan-400/10"></div>
+        <div class="absolute w-full h-[1px] bg-cyan-400/15"></div>
+        <div class="absolute h-full w-[1px] bg-cyan-400/15"></div>
+        <!-- Sapuan Radar -->
+        <div class="radar-sweep absolute inset-0 rounded-full" style="background: conic-gradient(from 0deg, rgba(34, 211, 238, 0.36) 0deg, rgba(34, 211, 238, 0.04) 65deg, transparent 70deg);"></div>
+        <!-- Titik Kontak Kapal -->
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] translate-x-6 -translate-y-4 animate-pulse"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_#fbbf24] -translate-x-7 translate-y-3"></span>
+        <span class="font-mono text-[10px] tracking-widest text-cyan-300/90 z-10 bg-naval-950/80 px-1.5 py-0.5 rounded border border-cyan-500/30">RDR-02</span>
+      </div>
+    </div>
+
+    <!-- Konten Utama 2 Kolom -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-12 my-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- ===================================================================
+             BAGIAN KIRI (7 KOLOM) – IDENTITAS LMS TNI AL
+             =================================================================== -->
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-7 animate-enter">
+
+          <!-- Header Identitas Satuan & Slogan -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-naval-800/85 border border-cyan-400/35 text-cyan-300 font-mono text-xs sm:text-sm tracking-wider uppercase shadow-sm">
+                <i data-lucide="anchor" class="w-4 h-4 text-amber-400"></i>
+                KOMANDO ARMADA I • TNI AL
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-500/15 border border-amber-400/35 text-amber-300 font-display font-bold text-xs tracking-[0.2em] uppercase">
+                <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-400"></i>
+                JALESVEVA JAYAMAHE
+              </span>
+            </div>
+
+            <!-- Judul Utama dengan Penekanan Putih & Biru Cyan -->
+            <h1 class="font-display font-bold text-3xl sm:text-4xl xl:text-[44px] leading-[1.12] tracking-wide uppercase text-white drop-shadow-md">
+              KESIAPAN TEMPUR DIMULAI DARI
+              <span class="block mt-1.5 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-cyan-200 drop-shadow-[0_0_18px_rgba(34,211,238,0.3)]">
+                PENGUASAAN TAKTIS
+              </span>
+            </h1>
+
+            <!-- Deskripsi Platform -->
+            <p class="text-slate-200/90 text-base sm:text-[17px] leading-relaxed max-w-2xl font-normal">
+              Platform pembelajaran digital terpadu bagi prajurit KRI dan pangkalan di jajaran Koarmada I. Akses modul navigasi, prosedur VBSS, hingga simulasi skenario operasi laut kapan saja.
+            </p>
+          </div>
+
+          <!-- Indikator Status Sistem & Koordinat Maritim -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-slate-300/80 border-y border-sky-400/15 py-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span class="text-emerald-300 font-semibold">SEKTOR SELAT MALAKA &amp; ALKI I</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>01°15'N 104°02'E</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>07°12'S 112°44'E</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="radio" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>SIAGA OPERASIONAL 24/7</span>
+            </div>
+          </div>
+
+          <!-- Tiga Kartu Informasi Utama di Bagian Bawah -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 animate-enter-delay-1">
+            <!-- Kartu 1 -->
+            <div class="glass-card rounded-xl p-4 sm:p-5 flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-10 h-10 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 group-hover:scale-105 transition-transform">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                  </div>
+                  <span class="font-mono text-[11px] text-cyan-300/80 bg-cyan-950/70 px-2 py-0.5 rounded border border-cyan-500/20">01</span>
+                </div>
+                <h2 class="font-display font-bold text-sm sm:text-base tracking-wide text-white uppercase">
+                  MODUL TAKTIS
+                </h2>
+                <p class="text-xs sm:text-sm text-cyan-200/90 font-medium mt-0.5">
+                  Navigasi &amp; PEK.
+                </p>
+              </div>
+              <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                Doktrin pelayaran, plot peta laut, komunikasi isyarat, dan prosedur dinas dalam kapal.
+              </p>
+            </div>
+
+            <!-- Kartu 2 -->
+            <div class="glass-card rounded-xl p-4 sm:p-5 flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-10 h-10 rounded-lg bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-300 group-hover:scale-105 transition-transform">
+                    <i data-lucide="crosshair" class="w-5 h-5"></i>
+                  </div>
+                  <span class="font-mono text-[11px] text-amber-300/90 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-500/25">02</span>
+                </div>
+                <h2 class="font-display font-bold text-sm sm:text-base tracking-wide text-white uppercase">
+                  SIMULASI UJI
+                </h2>
+                <p class="text-xs sm:text-sm text-amber-300/95 font-medium mt-0.5">
+                  Skenario Laut.
+                </p>
+              </div>
+              <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                Pengambilan keputusan taktis VBSS, patroli perbatasan, dan penanggulangan darurat KRI.
+              </p>
+            </div>
+
+            <!-- Kartu 3 -->
+            <div class="glass-card rounded-xl p-4 sm:p-5 flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-300 group-hover:scale-105 transition-transform">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                  </div>
+                  <span class="font-mono text-[11px] text-emerald-300/90 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/25">03</span>
+                </div>
+                <h2 class="font-display font-bold text-sm sm:text-base tracking-wide text-white uppercase">
+                  AKSES CEPAT
+                </h2>
+                <p class="text-xs sm:text-sm text-emerald-300/95 font-medium mt-0.5">
+                  KRI &amp; Pangkalan.
+                </p>
+              </div>
+              <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                Sinkronisasi materi dan evaluasi lintas unsur KRI serta pangkalan jajaran Koarmada I.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             BAGIAN KANAN (5 KOLOM) – PORTAL MASUK LMS
+             =================================================================== -->
+        <div class="lg:col-span-5 animate-enter-delay-2">
+          <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-panel relative overflow-hidden">
+            <!-- Garis Aksen Atas Panel -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-amber-400"></div>
+
+            <!-- Header Emblem & Badge Mode Preview -->
+            <div class="flex flex-col items-center text-center mb-6">
+              <!-- Emblem Modern Identitas Personel TNI AL -->
+              <div class="relative mb-4">
+                <div class="absolute -inset-2 rounded-full bg-cyan-400/20 blur-md"></div>
+                <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-naval-700 via-naval-800 to-naval-950 border border-cyan-400/45 flex items-center justify-center shadow-glow-cyan">
+                  <svg class="w-9 h-9 text-cyan-300" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="24" cy="11" r="4" class="text-amber-400" stroke="currentColor" />
+                    <path d="M24 15V39" stroke-linecap="round" />
+                    <path d="M16 21H32" stroke-linecap="round" />
+                    <path d="M12 31C12 37.6274 17.3726 41 24 41C30.6274 41 36 37.6274 36 31" stroke-linecap="round" />
+                    <path d="M9 33L12 30L15 33" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M33 33L36 30L39 33" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Label MODE PREVIEW AKTIF -->
+              <div id="preview-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-[11px] font-semibold tracking-wider uppercase mb-2.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                MODE PREVIEW AKTIF
+              </div>
+
+              <h2 class="font-display font-bold text-2xl sm:text-[26px] tracking-wide text-white uppercase">
+                PORTAL MASUK LMS
+              </h2>
+              <p class="text-slate-300/85 text-xs sm:text-sm mt-1.5">
+                Masukkan identitas akun personel untuk memulai pembelajaran.
+              </p>
+            </div>
+
+            <!-- Pesan Error / Feedback Login -->
+            <div id="login-alert" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs flex items-start gap-2.5">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+              <span id="login-alert-text">Identitas atau kata sandi tidak valid.</span>
+            </div>
+
+            <!-- Form Login -->
+            <form id="login-form" class="space-y-4" novalidate>
+              <div>
+                <label for="username-input" class="block font-mono text-xs font-semibold tracking-wider text-cyan-200 uppercase mb-1.5">
+                  USERNAME / NRP
+                </label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                    <i data-lucide="user-check" class="w-4 h-4"></i>
+                  </span>
+                  <input
+                    id="username-input"
+                    name="username"
+                    type="text"
+                    autocomplete="username"
+                    placeholder="Contoh: prajurit / NRP atau admin"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-naval-950/80 border border-sky-400/25 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="password-input" class="block font-mono text-xs font-semibold tracking-wider text-cyan-200 uppercase">
+                    KATA SANDI
+                  </label>
+                  <button
+                    type="button"
+                    id="toggle-password-btn"
+                    class="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 transition-colors focus:outline-none"
+                  >
+                    TAMPILKAN
+                  </button>
+                </div>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                  </span>
+                  <input
+                    id="password-input"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Masukkan kata sandi personel"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-naval-950/80 border border-sky-400/25 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 transition-all"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                id="login-submit-btn"
+                class="w-full py-3 px-5 rounded-xl btn-naval-primary font-display font-bold text-sm tracking-wider uppercase text-white flex items-center justify-center gap-2 cursor-pointer mt-2"
+              >
+                <span id="login-btn-label">MASUK KE PORTAL BELAJAR</span>
+                <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <!-- Pemisah Horizontal -->
+            <div class="relative my-6 flex items-center">
+              <div class="flex-grow border-t border-slate-700/80"></div>
+              <span class="px-3 font-mono text-[10px] sm:text-[11px] tracking-widest text-slate-400 uppercase text-center">
+                AKSES CEPAT SIMULASI (MODE PREVIEW)
+              </span>
+              <div class="flex-grow border-t border-slate-700/80"></div>
+            </div>
+
+            <!-- Tiga Tombol Akses Cepat Simulasi dengan Warna Aksen Berbeda -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <!-- PRAJURIT: Aksen Cyan / Electric Blue -->
+              <button
+                type="button"
+                data-preview-role="PRAJURIT"
+                class="quick-role-btn group py-2.5 px-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/35 hover:border-cyan-300 text-cyan-200 font-display font-bold text-xs tracking-wider uppercase flex flex-col items-center justify-center gap-1.5 transition-all hover:-translate-y-0.5 hover:shadow-glow-cyan cursor-pointer"
+              >
+                <i data-lucide="anchor" class="w-4 h-4 text-cyan-300 group-hover:scale-110 transition-transform"></i>
+                <span>PRAJURIT</span>
+              </button>
+
+              <!-- INSTRUKTUR: Aksen Emerald Green -->
+              <button
+                type="button"
+                data-preview-role="INSTRUKTUR"
+                class="quick-role-btn group py-2.5 px-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/35 hover:border-emerald-300 text-emerald-200 font-display font-bold text-xs tracking-wider uppercase flex flex-col items-center justify-center gap-1.5 transition-all hover:-translate-y-0.5 hover:shadow-glow-emerald cursor-pointer"
+              >
+                <i data-lucide="compass" class="w-4 h-4 text-emerald-300 group-hover:scale-110 transition-transform"></i>
+                <span>INSTRUKTUR</span>
+              </button>
+
+              <!-- ADMIN: Aksen Gold -->
+              <button
+                type="button"
+                data-preview-role="ADMIN"
+                class="quick-role-btn group py-2.5 px-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/35 hover:border-amber-300 text-amber-200 font-display font-bold text-xs tracking-wider uppercase flex flex-col items-center justify-center gap-1.5 transition-all hover:-translate-y-0.5 hover:shadow-glow-gold cursor-pointer"
+              >
+                <i data-lucide="shield" class="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform"></i>
+                <span>ADMIN</span>
+              </button>
+            </div>
+
+            <!-- Informasi Kredensial Mode Preview Singkat -->
+            <div class="mt-4 pt-3.5 border-t border-slate-800/90 text-[11px] font-mono text-slate-400 flex flex-wrap items-center justify-between gap-2">
+              <span>Demo: <strong class="text-slate-200">peserta</strong> / <strong class="text-slate-200">admin</strong></span>
+              <span>Sandi: <strong class="text-cyan-300">edudigital</strong></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Elemen Animasi Gelombang Laut di Bagian Bawah Halaman Login -->
+    <div class="relative z-10 w-full overflow-hidden leading-none pointer-events-none select-none mt-4">
+      <svg class="w-[115%] h-12 sm:h-16 wave-anim-slow opacity-45" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="#082244" d="M0,64L60,58.7C120,53,240,43,360,48C480,53,600,75,720,80C840,85,960,75,1080,64C1200,53,1320,43,1380,37.3L1440,32L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z"></path>
+      </svg>
+      <svg class="w-[115%] h-10 sm:h-14 wave-anim-fast -mt-9 sm:-mt-11 opacity-80" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="#030b17" d="M0,32L80,42.7C160,53,320,75,480,74.7C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       HALAMAN 2: WORKSPACE LMS TNI AL (SETELAH LOGIN / MODE PREVIEW)
+       ========================================================================= -->
+  <section id="dashboard-view" class="hidden min-h-screen w-full bg-naval-950 tactical-grid flex flex-col">
+    <!-- Top Bar Navigasi -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-sky-400/20 px-4 sm:px-6 lg:px-10 py-3.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/25 to-blue-700/30 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+            <i data-lucide="anchor" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-base sm:text-lg tracking-wide text-white uppercase">
+                LMS KOARMADA I
+              </span>
+              <span id="session-mode-badge" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 uppercase">
+                PREVIEW
+              </span>
+            </div>
+            <p class="text-[11px] font-mono text-amber-300/90 tracking-widest uppercase">
+              JALESVEVA JAYAMAHE • TNI ANGKATAN LAUT
+            </p>
+          </div>
+        </div>
+
+        <!-- Menu Tab Utama -->
+        <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0">
+          <button data-tab="overview" class="nav-tab-btn px-3 py-2 rounded-lg font-display font-semibold text-xs uppercase tracking-wider bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 cursor-pointer">
+            Beranda
+          </button>
+          <button data-tab="modules" class="nav-tab-btn px-3 py-2 rounded-lg font-display font-semibold text-xs uppercase tracking-wider text-slate-300 hover:text-white hover:bg-naval-800/70 border border-transparent cursor-pointer">
+            Modul Taktis
+          </button>
+          <button data-tab="simulations" class="nav-tab-btn px-3 py-2 rounded-lg font-display font-semibold text-xs uppercase tracking-wider text-slate-300 hover:text-white hover:bg-naval-800/70 border border-transparent cursor-pointer">
+            Simulasi Laut
+          </button>
+          <button id="management-tab-btn" data-tab="management" class="hidden nav-tab-btn px-3 py-2 rounded-lg font-display font-semibold text-xs uppercase tracking-wider text-amber-300 hover:bg-amber-500/15 border border-amber-400/30 cursor-pointer">
+            Kelola Data
+          </button>
+        </nav>
+
+        <!-- Profil Aktif & Tombol Keluar -->
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <div id="user-display-name" class="text-xs font-semibold text-white">Personel KRI</div>
+            <div id="user-display-meta" class="font-mono text-[11px] text-cyan-300">NRP • PRAJURIT</div>
+          </div>
+          <button
+            id="logout-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-200 font-mono text-xs uppercase flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-7 space-y-6">
+      <!-- Ringkasan Metrik -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 uppercase">
+            <span>Role Aktif</span>
+            <i data-lucide="badge-check" class="w-4 h-4 text-cyan-400"></i>
+          </div>
+          <div id="stat-role" class="font-display font-bold text-xl text-white mt-1.5">PRAJURIT</div>
+          <div id="stat-satuan" class="text-xs text-cyan-300 mt-0.5">KRI Raden Eddy Martadinata-331</div>
+        </div>
+
+        <div class="glass-card rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 uppercase">
+            <span>Modul Taktis</span>
+            <i data-lucide="book-open" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div id="stat-modules-count" class="font-display font-bold text-xl text-white mt-1.5">4 Modul</div>
+          <div class="text-xs text-emerald-300 mt-0.5">Navigasi, PEK &amp; VBSS</div>
+        </div>
+
+        <div class="glass-card rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 uppercase">
+            <span>Skenario Uji</span>
+            <i data-lucide="target" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <div id="stat-sims-count" class="font-display font-bold text-xl text-white mt-1.5">2 Skenario</div>
+          <div class="text-xs text-amber-300 mt-0.5">Simulasi Taktis Laut</div>
+        </div>
+
+        <div class="glass-card rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 uppercase">
+            <span>Indeks Kesiapan</span>
+            <i data-lucide="activity" class="w-4 h-4 text-cyan-400"></i>
+          </div>
+          <div id="stat-readiness" class="font-display font-bold text-xl text-emerald-300 mt-1.5">88%</div>
+          <div class="text-xs text-slate-400 mt-0.5">Tercatat pada log latihan</div>
+        </div>
+      </div>
+
+      <!-- Tab 1: Beranda -->
+      <div id="tab-overview" class="tab-panel space-y-5">
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-5">
+            <div>
+              <span class="font-mono text-xs text-cyan-300 uppercase tracking-wider">RINGKASAN KOMANDO &amp; LATIHAN</span>
+              <h2 class="font-display font-bold text-2xl text-white uppercase mt-0.5">
+                Selamat Datang di Portal Taktis Koarmada I
+              </h2>
+            </div>
+            <button
+              type="button"
+              onclick="switchWorkspaceTab('modules')"
+              class="btn-naval-primary px-4 py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider text-white inline-flex items-center gap-2 self-start md:self-auto cursor-pointer"
+            >
+              <span>Mulai Belajar Modul</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-naval-900/75 border border-cyan-500/20">
+              <h3 class="font-display font-bold text-sm uppercase text-cyan-300 mb-1.5">
+                Fokus Pembinaan Taktis Bulan Ini
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Penguatan akurasi navigasi astronomi &amp; radar di perairan sempit, penyegaran prosedur Peraturan Dinas Dalam (PEK) KRI, serta simulasi pemeriksaan kapal (VBSS) sesuai standar operasi Koarmada I.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-naval-900/75 border border-amber-500/20">
+              <h3 class="font-display font-bold text-sm uppercase text-amber-300 mb-1.5">
+                Riwayat Aktivitas Terbaru
+              </h3>
+              <ul id="recent-logs-list" class="space-y-2 text-xs font-mono text-slate-300">
+                <li class="text-slate-400">Memuat catatan latihan...</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Modul Taktis -->
+      <div id="tab-modules" class="tab-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-xl text-white uppercase">Katalog Modul Taktis</h2>
+            <p class="text-xs text-slate-400">Pilih modul untuk mempelajari materi dan mencatat penyelesaian belajar.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="module-category-filters">
+            <button data-cat="ALL" class="cat-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 cursor-pointer">SEMUA</button>
+            <button data-cat="NAVIGASI" class="cat-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-naval-800 text-slate-300 border border-slate-700 hover:border-cyan-400/40 cursor-pointer">NAVIGASI</button>
+            <button data-cat="PEK" class="cat-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-naval-800 text-slate-300 border border-slate-700 hover:border-cyan-400/40 cursor-pointer">PEK</button>
+            <button data-cat="VBSS" class="cat-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-naval-800 text-slate-300 border border-slate-700 hover:border-cyan-400/40 cursor-pointer">VBSS</button>
+            <button data-cat="KOMUNIKASI" class="cat-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-naval-800 text-slate-300 border border-slate-700 hover:border-cyan-400/40 cursor-pointer">KOMUNIKASI</button>
+          </div>
+        </div>
+
+        <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Pembaca Materi Modul Aktif -->
+        <div id="module-reader-box" class="hidden glass-panel rounded-2xl p-6 border border-cyan-400/35">
+          <div class="flex items-start justify-between gap-4 mb-3">
+            <div>
+              <span id="reader-badge" class="font-mono text-xs text-cyan-300 uppercase">KODE • KATEGORI</span>
+              <h3 id="reader-title" class="font-display font-bold text-xl text-white mt-0.5">Judul Modul</h3>
+            </div>
+            <button id="close-reader-btn" type="button" class="text-xs font-mono text-slate-400 hover:text-white px-2.5 py-1 rounded bg-naval-800 cursor-pointer">
+              Tutup
+            </button>
+          </div>
+          <p id="reader-content" class="text-sm text-slate-200 leading-relaxed whitespace-pre-line mb-5"></p>
+          <button
+            id="complete-module-btn"
+            type="button"
+            class="btn-naval-primary px-4 py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider text-white inline-flex items-center gap-2 cursor-pointer"
+          >
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Tandai Modul Selesai Dipelajari</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Simulasi Skenario Laut -->
+      <div id="tab-simulations" class="tab-panel hidden space-y-5">
+        <div>
+          <h2 class="font-display font-bold text-xl text-white uppercase">Simulasi Uji Skenario Laut</h2>
+          <p class="text-xs text-slate-400">Evaluasi keputusan taktis perwira &amp; bintara/tamtama dalam skenario pelayaran dan operasi.</p>
+        </div>
+        <div id="simulations-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Tab 4: Manajemen Data (Instruktur & Admin) -->
+      <div id="tab-management" class="tab-panel hidden space-y-5">
+        <div class="glass-panel rounded-2xl p-6">
+          <h2 class="font-display font-bold text-xl text-white uppercase mb-1">
+            Panel Manajemen Modul Taktis (Instruktur &amp; Admin)
+          </h2>
+          <p class="text-xs text-slate-400 mb-5">
+            Tambahkan modul pembelajaran baru ke katalog LMS (tersimpan pada sesi preview atau terhubung ke database Google Sheets saat mode produksi aktif).
+          </p>
+
+          <form id="create-module-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono text-xs text-cyan-200 uppercase mb-1">Kode Modul</label>
+              <input id="new-mod-code" type="text" required placeholder="MOD-NAV-09" class="w-full px-3.5 py-2 rounded-xl bg-naval-950/80 border border-sky-400/25 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-cyan-200 uppercase mb-1">Kategori</label>
+              <select id="new-mod-cat" class="w-full px-3.5 py-2 rounded-xl bg-naval-950/80 border border-sky-400/25 text-sm text-white">
+                <option value="NAVIGASI">NAVIGASI</option>
+                <option value="PEK">PEK</option>
+                <option value="VBSS">VBSS</option>
+                <option value="KOMUNIKASI">KOMUNIKASI</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block font-mono text-xs text-cyan-200 uppercase mb-1">Judul Modul</label>
+              <input id="new-mod-title" type="text" required placeholder="Prosedur Pengendalian Kerusakan &amp; Stabilitas KRI" class="w-full px-3.5 py-2 rounded-xl bg-naval-950/80 border border-sky-400/25 text-sm text-white" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block font-mono text-xs text-cyan-200 uppercase mb-1">Isi Materi Taktis</label>
+              <textarea id="new-mod-content" rows="3" required placeholder="Tuliskan uraian taktis, langkah prosedur, atau poin evaluasi..." class="w-full px-3.5 py-2 rounded-xl bg-naval-950/80 border border-sky-400/25 text-sm text-white"></textarea>
+            </div>
+            <div class="md:col-span-2">
+              <button type="submit" class="btn-naval-primary px-5 py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider text-white cursor-pointer">
+                Publikasikan Modul Taktis
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script>
+    /* =========================================================================
+       KONFIGURASI APLIKASI
+       UBAH IS_PREVIEW KE false JIKA AKAN DI-DEPLOY KE BLOGGER DENGAN GAS_URL
+       ========================================================================= */
+    const IS_PREVIEW = true;
+    const GAS_URL = "URL_DEPLOY_GAS_ANDA_DISINI";
+
+    /* =========================================================================
+       DATA DUMMY UNTUK MODE PREVIEW
+       ========================================================================= */
+    const PREVIEW_USERS = {
+      prajurit: {
+        user_id: "USR-001",
+        username_nrp: "prajurit",
+        password: "edudigital",
+        nama_lengkap: "KLS Satu Nav Budi Santoso",
+        pangkat_korps: "Kelasi Satu / NAV",
+        satuan_kri: "KRI Raden Eddy Martadinata-331",
+        role: "PRAJURIT",
+        status: "AKTIF",
+      },
+      peserta: {
+        user_id: "USR-001",
+        username_nrp: "peserta",
+        password: "edudigital",
+        nama_lengkap: "KLS Satu Nav Budi Santoso",
+        pangkat_korps: "Kelasi Satu / NAV",
+        satuan_kri: "KRI Raden Eddy Martadinata-331",
+        role: "PRAJURIT",
+        status: "AKTIF",
+      },
+      instruktur: {
+        user_id: "USR-002",
+        username_nrp: "instruktur",
+        password: "edudigital",
+        nama_lengkap: "Mayor Laut (P) Hendra Wijaya",
+        pangkat_korps: "Mayor Laut (Pelaut)",
+        satuan_kri: "Puslat Ops Koarmada I",
+        role: "INSTRUKTUR",
+        status: "AKTIF",
+      },
+      admin: {
+        user_id: "USR-003",
+        username_nrp: "admin",
+        password: "edudigital",
+        nama_lengkap: "Letkol Laut (KH) Aditya Pratama",
+        pangkat_korps: "Letkol Laut (Khusus)",
+        satuan_kri: "Staf Operasi Koarmada I",
+        role: "ADMIN",
+        status: "AKTIF",
+      },
+    };
+
+    const PREVIEW_MODULES = [
+      {
+        module_id: "MOD-01",
+        kode_modul: "NAV-201",
+        judul_modul: "Navigasi Pesisir & Perhitungan Arus Selat",
+        kategori: "NAVIGASI",
+        ringasan: "Teknik baringan silang, koreksi deviasi kompas magnetik, dan antisipasi arus pasang surut.",
+        konten_materi: "1. Lakukan baringan silang minimal tiga titik darat yang teridentifikasi jelas di peta laut elektronik maupun kertas.\n2. Terapkan koreksi variasi lokal dan deviasi kompas kapal sebelum memplot garis posisi (LOP).\n3. Perhitungkan vektor arus pasang surut pada alur pelayaran sempit di wilayah kerja Koarmada I.",
+        durasi_menit: 35,
+        status: "PUBLISHED",
+      },
+      {
+        module_id: "MOD-02",
+        kode_modul: "PEK-104",
+        judul_modul: "Peraturan Dinas Dalam (PEK) & Prosedur Jaga Laut",
+        kategori: "PEK",
+        ringasan: "Tata tertib jaga anjungan, serah terima tugas jaga, dan disiplin komunikasi internal KRI.",
+        konten_materi: "1. Perwira Jaga dan Bintara Jaga wajib memastikan kesiapan peralatan navigasi, kemudi darurat, serta komunikasi sebelum serah terima.\n2. Setiap perubahan haluan, kecepatan, atau kontak visual/radar harus dicatat secara akurat pada jurnal dinas.\n3. Pertahankan kewaspadaan tinggi terhadap kondisi cuaca dan lalu lintas kapal niaga.",
+        durasi_menit: 30,
+        status: "PUBLISHED",
+      },
+      {
+        module_id: "MOD-03",
+        kode_modul: "VBSS-302",
+        judul_modul: "Prosedur Visit, Board, Search, and Seizure (VBSS)",
+        kategori: "VBSS",
+        ringasan: "Pendekatan taktis perahu karet (RHIB), formasi tim pemeriksa, dan protokol keamanan maritim.",
+        konten_materi: "1. Koordinator taktis melakukan evaluasi situasi kontak sebelum peluncuran tim VBSS.\n2. Tim pemeriksa menjaga disiplin komunikasi radio, formasi pergerakan aman, serta penghormatan terhadap hukum laut internasional.\n3. Dokumentasikan seluruh temuan pemeriksaan secara sistematis dan laporkan kepada Komandan KRI.",
+        durasi_menit: 45,
+        status: "PUBLISHED",
+      },
+      {
+        module_id: "MOD-04",
+        kode_modul: "KOM-115",
+        judul_modul: "Komunikasi Taktis Maritim & Isyarat Bendera",
+        kategori: "KOMUNIKASI",
+        ringasan: "Prosedur panggilan radio taktis, keamanan frekuensi, dan pembacaan isyarat visual antarunsur.",
+        konten_materi: "1. Gunakan callsign satuan dan format prosedur standar singkat, jelas, serta terukur.\n2. Hindari transmisi berlebihan yang dapat membocorkan posisi atau rencana operasi unsur KRI.\n3. Pastikan verifikasi penerimaan berita (read-back) pada setiap instruksi navigasi maupun manuver.",
+        durasi_menit: 25,
+        status: "PUBLISHED",
+      },
+    ];
+
+    const PREVIEW_SIMULATIONS = [
+      {
+        sim_id: "SIM-01",
+        judul_skenario: "Kontak Tak Teridentifikasi di Alur Pelayaran Sempit",
+        tingkat_kesulitan: "MENENGAH",
+        deskripsi_situasi: "Radar dan AIS mendeteksi kapal tanpa pancaran identifikasi jelas berjarak 4 NM di haluan kanan dengan haluan menyilang pada malam hari.",
+        pertanyaan_kunci: "Tindakan awal paling tepat bagi Perwira Jaga / Tim Taktis adalah?",
+        opsi_jawaban: [
+          "Mempercepat laju kapal penuh tanpa perubahan haluan untuk mendahului kontak",
+          "Meningkatkan kewaspadaan visual & radar, memplot CPA/TCPA, serta menyiapkan manuver aman sesuai COLREGs",
+          "Mematikan seluruh lampu navigasi dan radar agar tidak terdeteksi",
+        ],
+        jawaban_benar: 1,
+        poin: 50,
+      },
+      {
+        sim_id: "SIM-02",
+        judul_skenario: "Pemeriksaan Kapal Dugaan Pelanggaran di Zona Maritim",
+        tingkat_kesulitan: "LANJUT",
+        deskripsi_situasi: "Unsur patroli menginterogasi kapal mencurigakan yang mengubah haluan mendadak saat didekati di perairan yurisdiksi.",
+        pertanyaan_kunci: "Langkah prosedur yang wajib diterapkan sebelum pengerahan tim VBSS adalah?",
+        opsi_jawaban: [
+          "Melaporkan posisi/situasi ke Komando Atas, memastikan kondisi laut aman untuk RHIB, dan memberi briefing keamanan tim",
+          "Langsung menaikkan personel tanpa penilaian risiko cuaca maupun kesiapan unsur pengamanan",
+          "Menghentikan komunikasi radio dengan kapal induk selama proses berlangsung",
+        ],
+        jawaban_benar: 0,
+        poin: 50,
+      },
+    ];
+
+    /* =========================================================================
+       STATE APLIKASI
+       ========================================================================= */
+    const state = {
+      currentUser: null,
+      modules: [...PREVIEW_MODULES],
+      simulations: [...PREVIEW_SIMULATIONS],
+      selectedCategory: "ALL",
+      activeModuleId: null,
+      completedModules: new Set(["MOD-01"]),
+      simAnswers: {},
+      logs: [
+        { text: "MOD-01 (Navigasi Pesisir) • Selesai • Skor 100%", time: "Hari ini" },
+        { text: "SIM-01 (Kontak Alur Sempit) • Lulus • Skor 100%", time: "Kemarin" },
+      ],
+    };
+
+    /* =========================================================================
+       FUNGSI UTILITAS TOAST & UI
+       ========================================================================= */
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const palette = {
+        success: "bg-emerald-950/95 border-emerald-400/50 text-emerald-200",
+        error: "bg-rose-950/95 border-rose-400/50 text-rose-200",
+        info: "bg-naval-900/95 border-cyan-400/50 text-cyan-100",
+      };
+
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-md shadow-lg text-xs sm:text-sm flex items-center gap-2.5 animate-enter ${palette[type] || palette.info}`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-current shrink-0"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-8px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function setLoginAlert(message) {
+      const box = document.getElementById("login-alert");
+      const textEl = document.getElementById("login-alert-text");
+      if (!box || !textEl) return;
+      if (!message) {
+        box.classList.add("hidden");
+        return;
+      }
+      textEl.textContent = message;
+      box.classList.remove("hidden");
+    }
+
+    /* =========================================================================
+       ANIMASI PARTIKEL DIGITAL MARITIM (CANVAS)
+       ========================================================================= */
+    function initMaritimeParticles() {
+      const canvas = document.getElementById("particle-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const particles = Array.from({ length: 46 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2 + 0.7,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.35,
+        alpha: Math.random() * 0.55 + 0.15,
+      }));
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function renderParticles() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(34, 211, 238, ${p.alpha})`;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 115) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 115) * 0.12})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(renderParticles);
+      }
+
+      renderParticles();
+    }
+
+    /* =========================================================================
+       AUTENTIKASI & MODE PREVIEW (TERHUBUNG KE GAS SAAT IS_PREVIEW = false)
+       ========================================================================= */
+    async function authenticateUser(username, password, isQuickPreview = false) {
+      const cleanUser = (username || "").trim().toLowerCase();
+      const cleanPass = (password || "").trim();
+
+      if (!cleanUser || !cleanPass) {
+        setLoginAlert("Harap isi USERNAME / NRP dan KATA SANDI terlebih dahulu.");
+        return;
+      }
+
+      setLoginAlert("");
+      const submitBtn = document.getElementById("login-submit-btn");
+      const btnLabel = document.getElementById("login-btn-label");
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnLabel) btnLabel.textContent = "MEMVERIFIKASI...";
+
+      try {
+        if (IS_PREVIEW) {
+          const found = PREVIEW_USERS[cleanUser];
+          if (!found || found.password !== cleanPass) {
+            setLoginAlert("Akun atau kata sandi tidak cocok. Gunakan Mode Preview (peserta / admin dengan sandi edudigital) atau klik tombol akses cepat.");
+            showToast("Autentikasi gagal pada Mode Preview", "error");
+            return;
+          }
+          enterWorkspace(found, isQuickPreview ? "SIMULASI PREVIEW" : "MODE PREVIEW");
+        } else {
+          const response = await fetch(GAS_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "login",
+              username_nrp: cleanUser,
+              password: cleanPass,
+            }),
+          });
+          const result = await response.json();
+          if (!result || !result.success || !result.user) {
+            setLoginAlert(result?.message || "Username/NRP atau kata sandi tidak valid.");
+            showToast("Login ditolak oleh server", "error");
+            return;
+          }
+          enterWorkspace(result.user, "DATABASE AKTIF");
+        }
+      } catch (err) {
+        setLoginAlert("Terjadi gangguan koneksi saat memverifikasi identitas.");
+        showToast("Kesalahan jaringan saat login", "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnLabel) btnLabel.textContent = "MASUK KE PORTAL BELAJAR";
+      }
+    }
+
+    function enterWorkspace(user, modeLabel) {
+      state.currentUser = user;
+
+      document.getElementById("login-view").classList.add("hidden");
+      document.getElementById("dashboard-view").classList.remove("hidden");
+
+      document.getElementById("user-display-name").textContent = user.nama_lengkap;
+      document.getElementById("user-display-meta").textContent = `${String(user.username_nrp).toUpperCase()} • ${user.role}`;
+      document.getElementById("stat-role").textContent = user.role;
+      document.getElementById("stat-satuan").textContent = user.satuan_kri || "Koarmada I TNI AL";
+      document.getElementById("session-mode-badge").textContent = modeLabel;
+
+      const mgmtTab = document.getElementById("management-tab-btn");
+      if (user.role === "INSTRUKTUR" || user.role === "ADMIN") {
+        mgmtTab.classList.remove("hidden");
+      } else {
+        mgmtTab.classList.add("hidden");
+      }
+
+      switchWorkspaceTab("overview");
+      renderAllWorkspaceData();
+      showToast(`Masuk sebagai ${user.role} — ${user.nama_lengkap}`, "success");
+    }
+
+    function logoutUser() {
+      state.currentUser = null;
+      document.getElementById("dashboard-view").classList.add("hidden");
+      document.getElementById("login-view").classList.remove("hidden");
+      document.getElementById("module-reader-box").classList.add("hidden");
+      document.getElementById("password-input").value = "";
+      setLoginAlert("");
+      showToast("Sesi personel telah diakhiri", "info");
+    }
+
+    /* =========================================================================
+       RENDER WORKSPACE: MODUL, SIMULASI, LOG & TAB
+       ========================================================================= */
+    function switchWorkspaceTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle("bg-cyan-500/20", active);
+        btn.classList.toggle("text-cyan-200", active);
+        btn.classList.toggle("border-cyan-400/40", active);
+      });
+    }
+
+    function renderAllWorkspaceData() {
+      document.getElementById("stat-modules-count").textContent = `${state.modules.length} Modul`;
+      document.getElementById("stat-sims-count").textContent = `${state.simulations.length} Skenario`;
+
+      const modScore = state.modules.length > 0
+        ? Math.round((state.completedModules.size / state.modules.length) * 60)
+        : 0;
+      const simScore = state.simulations.length > 0
+        ? Math.round((Object.keys(state.simAnswers).length / state.simulations.length) * 40)
+        : 0;
+      const totalIndex = Math.min(100, Math.max(50, modScore + simScore + 28));
+      document.getElementById("stat-readiness").textContent = `${totalIndex}%`;
+
+      renderRecentLogs();
+      renderModulesGrid();
+      renderSimulationsList();
+    }
+
+    function renderRecentLogs() {
+      const list = document.getElementById("recent-logs-list");
+      if (!list) return;
+      list.innerHTML = state.logs
+        .slice(0, 4)
+        .map(
+          (item) =>
+            `<li class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-lg bg-naval-950/70 border border-slate-800">
+              <span>${escapeHtml(item.text)}</span>
+              <span class="text-[10px] text-cyan-400 shrink-0">${escapeHtml(item.time)}</span>
+            </li>`
+        )
+        .join("");
+    }
+
+    function renderModulesGrid() {
+      const grid = document.getElementById("modules-grid");
+      if (!grid) return;
+
+      const filtered =
+        state.selectedCategory === "ALL"
+          ? state.modules
+          : state.modules.filter((m) => m.kategori === state.selectedCategory);
+
+      grid.innerHTML = filtered
+        .map((mod) => {
+          const isDone = state.completedModules.has(mod.module_id);
+          return `
+            <div class="glass-card rounded-xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                    ${escapeHtml(mod.kode_modul)} • ${escapeHtml(mod.kategori)}
+                  </span>
+                  <span class="font-mono text-[11px] ${isDone ? "text-emerald-300" : "text-slate-400"}">
+                    ${isDone ? "✓ SELESAI" : `${mod.durasi_menit || 30} MENIT`}
+                  </span>
+                </div>
+                <h3 class="font-display font-bold text-base text-white">${escapeHtml(mod.judul_modul)}</h3>
+                <p class="text-xs text-slate-300/85 mt-1.5 leading-relaxed">${escapeHtml(mod.ringasan)}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 flex justify-end">
+                <button
+                  type="button"
+                  onclick="openModuleReader('${escapeHtml(mod.module_id)}')"
+                  class="px-3.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-mono text-xs uppercase cursor-pointer"
+                >
+                  Buka Materi
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openModuleReader(moduleId) {
+      const mod = state.modules.find((m) => m.module_id === moduleId);
+      if (!mod) return;
+
+      state.activeModuleId = moduleId;
+      document.getElementById("reader-badge").textContent = `${mod.kode_modul} • ${mod.kategori}`;
+      document.getElementById("reader-title").textContent = mod.judul_modul;
+      document.getElementById("reader-content").textContent = mod.konten_materi;
+      document.getElementById("module-reader-box").classList.remove("hidden");
+      document.getElementById("module-reader-box").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function markActiveModuleCompleted() {
+      if (!state.activeModuleId) return;
+      const mod = state.modules.find((m) => m.module_id === state.activeModuleId);
+      state.completedModules.add(state.activeModuleId);
+      state.logs.unshift({
+        text: `${mod?.kode_modul || "MOD"} Selesai Dipelajari`,
+        time: "Baru saja",
+      });
+      renderAllWorkspaceData();
+      showToast(`Modul "${mod?.judul_modul}" ditandai selesai`, "success");
+    }
+
+    function renderSimulationsList() {
+      const container = document.getElementById("simulations-list");
+      if (!container) return;
+
+      container.innerHTML = state.simulations
+        .map((sim) => {
+          const picked = state.simAnswers[sim.sim_id];
+          return `
+            <div class="glass-card rounded-xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 rounded">
+                  ${escapeHtml(sim.tingkat_kesulitan)} • ${sim.poin} POIN
+                </span>
+                ${
+                  picked !== undefined
+                    ? `<span class="font-mono text-xs ${picked === sim.jawaban_benar ? "text-emerald-300" : "text-rose-300"}">
+                        ${picked === sim.jawaban_benar ? "TEPAT" : "PERLU REVISI"}
+                      </span>`
+                    : ""
+                }
+              </div>
+              <h3 class="font-display font-bold text-base text-white">${escapeHtml(sim.judul_skenario)}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(sim.deskripsi_situasi)}</p>
+              <p class="text-xs font-semibold text-cyan-200">${escapeHtml(sim.pertanyaan_kunci)}</p>
+              <div class="space-y-2 pt-1">
+                ${sim.opsi_jawaban
+                  .map(
+                    (opt, idx) => `
+                  <button
+                    type="button"
+                    onclick="submitSimulationChoice('${escapeHtml(sim.sim_id)}', ${idx})"
+                    class="w-full text-left px-3 py-2 rounded-lg text-xs border transition-colors cursor-pointer ${
+                      picked === idx
+                        ? idx === sim.jawaban_benar
+                          ? "bg-emerald-500/20 border-emerald-400 text-emerald-100"
+                          : "bg-rose-500/20 border-rose-400 text-rose-100"
+                        : "bg-naval-950/75 border-slate-700/80 text-slate-200 hover:border-cyan-400/50"
+                    }"
+                  >
+                    ${escapeHtml(opt)}
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function submitSimulationChoice(simId, optionIndex) {
+      const sim = state.simulations.find((s) => s.sim_id === simId);
+      if (!sim) return;
+
+      state.simAnswers[simId] = optionIndex;
+      const isCorrect = optionIndex === sim.jawaban_benar;
+      state.logs.unshift({
+        text: `${sim.sim_id} (${isCorrect ? "Skor 100%" : "Skor 50%"})`,
+        time: "Baru saja",
+      });
+
+      renderAllWorkspaceData();
+      showToast(
+        isCorrect
+          ? `Keputusan taktis tepat pada skenario "${sim.judul_skenario}"`
+          : "Evaluasi tersimpan: tinjau kembali prosedur taktis pada skenario ini",
+        isCorrect ? "success" : "info"
+      );
+    }
+
+    /* =========================================================================
+       INISIALISASI EVENT LISTENERS
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      initMaritimeParticles();
+
+      // Toggle lihat/sembunyikan kata sandi
+      const togglePwBtn = document.getElementById("toggle-password-btn");
+      const pwInput = document.getElementById("password-input");
+      togglePwBtn?.addEventListener("click", () => {
+        const isHidden = pwInput.type === "password";
+        pwInput.type = isHidden ? "text" : "password";
+        togglePwBtn.textContent = isHidden ? "SEMBUNYIKAN" : "TAMPILKAN";
+      });
+
+      // Submit Form Login
+      document.getElementById("login-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const userVal = document.getElementById("username-input").value;
+        const passVal = document.getElementById("password-input").value;
+        authenticateUser(userVal, passVal, false);
+      });
+
+      // Tombol Akses Cepat Simulasi (Mode Preview)
+      document.querySelectorAll(".quick-role-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const role = btn.dataset.previewRole;
+          const credentialMap = {
+            PRAJURIT: { u: "prajurit", p: "edudigital" },
+            INSTRUKTUR: { u: "instruktur", p: "edudigital" },
+            ADMIN: { u: "admin", p: "edudigital" },
+          };
+          const cred = credentialMap[role] || credentialMap.PRAJURIT;
+          document.getElementById("username-input").value = cred.u;
+          document.getElementById("password-input").value = cred.p;
+          authenticateUser(cred.u, cred.p, true);
+        });
+      });
+
+      // Navigasi Tab Workspace
+      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchWorkspaceTab(btn.dataset.tab);
+        });
+      });
+
+      // Filter Kategori Modul
+      document.querySelectorAll(".cat-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedCategory = btn.dataset.cat;
+          document.querySelectorAll(".cat-filter-btn").forEach((b) => {
+            const active = b.dataset.cat === state.selectedCategory;
+            b.className = `cat-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs cursor-pointer ${
+              active
+                ? "bg-cyan-500/20 text-cyan-200 border border-cyan-400/40"
+                : "bg-naval-800 text-slate-300 border border-slate-700 hover:border-cyan-400/40"
+            }`;
+          });
+          renderModulesGrid();
+        });
+      });
+
+      // Tutup & Selesaikan Modul
+      document.getElementById("close-reader-btn")?.addEventListener("click", () => {
+        document.getElementById("module-reader-box").classList.add("hidden");
+      });
+
+      document.getElementById("complete-module-btn")?.addEventListener("click", markActiveModuleCompleted);
+
+      // Tambah Modul Taktis Baru (Instruktur / Admin)
+      document.getElementById("create-module-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = document.getElementById("new-mod-code").value.trim().toUpperCase();
+        const cat = document.getElementById("new-mod-cat").value;
+        const title = document.getElementById("new-mod-title").value.trim();
+        const content = document.getElementById("new-mod-content").value.trim();
+
+        if (!code || !title || !content) {
+          showToast("Lengkapi seluruh field modul terlebih dahulu", "error");
+          return;
+        }
+
+        const newMod = {
+          module_id: `MOD-${Date.now()}`,
+          kode_modul: code,
+          judul_modul: title,
+          kategori: cat,
+          ringasan: content.slice(0, 120) + (content.length > 120 ? "..." : ""),
+          konten_materi: content,
+          durasi_menit: 30,
+          status: "PUBLISHED",
+        };
+
+        state.modules.unshift(newMod);
+        state.logs.unshift({ text: `Modul Baru ${code} Dipublikasikan`, time: "Baru saja" });
+        e.target.reset();
+        renderAllWorkspaceData();
+        switchWorkspaceTab("modules");
+        showToast(`Modul ${code} berhasil dipublikasikan`, "success");
+      });
+
+      // Tombol Keluar
+      document.getElementById("logout-btn")?.addEventListener("click", logoutUser);
+    });
+  </script>
+</body>
+</html>
